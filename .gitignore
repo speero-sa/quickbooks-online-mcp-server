@@ -17,3 +17,4 @@ capture-*.txt
 .mcpb-build
 *.mcpb
 
+.wrangler

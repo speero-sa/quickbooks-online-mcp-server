@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "quickbooks-online-mcp-server",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "containers": [
+    {
+      "class_name": "QboContainer",
+      "image": "./Dockerfile",
+      "instance_type": "basic",
+      "max_instances": 1
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "QBO", "class_name": "QboContainer" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["QboContainer"] }],
+  "vars": {
+    "QUICKBOOKS_ENVIRONMENT": "sandbox",
+    "QUICKBOOKS_DISABLE_DELETE": "true"
+  },
+  // Keep dashboard-set secrets (MCP_AUTH_TOKEN, QUICKBOOKS_CLIENT_ID, QUICKBOOKS_CLIENT_SECRET) on deploy.
+  "keep_vars": true
+}
