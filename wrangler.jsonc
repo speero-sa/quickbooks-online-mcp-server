@@ -4,6 +4,9 @@
   "main": "cloudflare/worker.ts",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
+  "routes": [{ "pattern": "qbmcp.speero.net", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
   "containers": [
     {
       "class_name": "QboContainer",

@@ -4,6 +4,7 @@
 //   GET  /oauth/start     one-time QuickBooks authorization (?key=MCP_AUTH_TOKEN)
 //   GET  /oauth/callback  Intuit redirect target; stores refresh token + realm ID
 //   GET  /status          connection status, no secrets
+//   GET  /, /disconnect   launch and disconnect pages for Intuit's app settings
 //
 // One container instance ("default") holds one QuickBooks company. Its Durable
 // Object storage keeps the latest refresh token, which Intuit rotates.
@@ -188,9 +189,22 @@ export default {
 
     switch (url.pathname) {
       case "/":
-        return new Response("QuickBooks Online MCP server. MCP endpoint: /mcp\n", {
-          headers: { "content-type": "text/plain" },
-        });
+        // Intuit "Launch URL": where users land when they open the app from QuickBooks.
+        return html(
+          200,
+          "Speero QuickBooks connector",
+          "This service gives Speero's AI tools read-only access to the connected QuickBooks Online company " +
+            "through the Model Context Protocol. It is used internally by Speero staff via Speero's Cloudflare MCP portal."
+        );
+      case "/disconnect":
+        // Intuit "Disconnect URL": shown after the app is disconnected from QuickBooks.
+        // Intuit revokes the tokens itself; nothing here changes stored state.
+        return html(
+          200,
+          "QuickBooks disconnected",
+          "The Speero QuickBooks connector no longer has access to this company. " +
+            "An administrator can reconnect it at any time."
+        );
       case "/status":
       case "/oauth/callback":
         return stub.fetch(request);
